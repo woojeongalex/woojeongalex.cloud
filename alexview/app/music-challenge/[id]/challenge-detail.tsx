@@ -54,6 +54,8 @@ export function ChallengeDetail({ challengeId }: ChallengeDetailProps) {
   const user = useUserSession()
   const [challenge, setChallenge] = useState<Challenge | null>(null)
   const [chart, setChart] = useState<Chart | null>(null)
+  // 악보 조회가 끝났는지. 끝나기 전에 "준비 중" 안내가 깜빡이지 않게 한다.
+  const [chartChecked, setChartChecked] = useState(false)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [mediaType, setMediaType] = useState<MediaType>("audio")
@@ -73,6 +75,9 @@ export function ChallengeDetail({ challengeId }: ChallengeDetailProps) {
         if (alive) setChart(c)
       })
       .catch(() => undefined)
+      .finally(() => {
+        if (alive) setChartChecked(true)
+      })
     return () => {
       alive = false
     }
@@ -251,6 +256,18 @@ export function ChallengeDetail({ challengeId }: ChallengeDetailProps) {
                   <Mic className="h-4 w-4" aria-hidden="true" />
                   {chart.melody_source === "instrument" ? "연주 모드로 도전" : "노래방 모드로 도전"}
                 </Link>
+              </section>
+            )}
+
+            {chartChecked && !(chart?.status === "ready" && chart.notes.length > 0) && (
+              <section className="mt-6 rounded-3xl border border-dashed border-border bg-card/70 p-6">
+                <p className="font-orbitron text-xs font-bold tracking-[0.25em] text-muted-foreground">
+                  노래방 모드 준비 중
+                </p>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  이 곡은 음표를 따라 부르는 노래방 악보를 아직 만들고 있습니다. 지금은
+                  아래에서 녹음하거나 파일을 올리면 AI 채점을 받을 수 있습니다.
+                </p>
               </section>
             )}
 

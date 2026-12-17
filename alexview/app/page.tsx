@@ -119,6 +119,14 @@ export default function HomePage() {
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
           </div>
+          {!user && (
+            <p
+              className="mt-4 text-sm text-foreground/75 [text-shadow:0_1px_10px_#0d0619] animate-in fade-in duration-700 fill-mode-both"
+              style={{ animationDelay: "480ms" }}
+            >
+              가입하지 않아도 바로 해 볼 수 있습니다. 로그인하면 점수가 랭킹에 남습니다.
+            </p>
+          )}
         </div>
       </section>
 
